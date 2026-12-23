@@ -39,7 +39,7 @@ on:
 
 jobs:
     dry-run:
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, linux, x64]
         permissions:
             contents: read
         outputs:
@@ -114,7 +114,7 @@ jobs:
 
     publish:
         needs: dry-run
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, linux, x64]
         environment: npm-publish
         permissions:
             contents: write
