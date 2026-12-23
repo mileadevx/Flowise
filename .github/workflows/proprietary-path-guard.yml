@@ -30,7 +30,7 @@ permissions:
 jobs:
     check-proprietary-paths:
         name: Check for Proprietary Paths
-        runs-on: ubuntu-latest
+        runs-on: [self-hosted, linux, x64]
         if: github.repository == 'FlowiseAI/Flowise'
 
         steps:
