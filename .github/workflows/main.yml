@@ -13,9 +13,9 @@ jobs:
     build:
         strategy:
             matrix:
-                platform: [self-hosted]
+                platform: [ubuntu-latest]
                 node-version: [20.20.2]
-        runs-on: ${{ matrix.platform }}
+        runs-on: ${{ matrix.platform == 'ubuntu-latest' && vars.CI_LINUX_RUNNER || matrix.platform }}
         env:
             PUPPETEER_SKIP_DOWNLOAD: true
         steps:
